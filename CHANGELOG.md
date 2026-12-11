@@ -6,6 +6,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- Upgraded to Java 25 LTS (build and Docker image); Guice upgraded to 6.0.0, reflections to 0.10.2 [#10](https://github.com/ncsa/datawolf/issues/10)
+
+### Fixed
+- Increasing the number of local executor threads failing on Java 9+ [#10](https://github.com/ncsa/datawolf/issues/10)
 
 ## [4.9.0] - 2025-12-12
 

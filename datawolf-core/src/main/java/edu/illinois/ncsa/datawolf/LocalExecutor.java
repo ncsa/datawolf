@@ -69,8 +69,14 @@ public abstract class LocalExecutor extends Executor implements Runnable {
     // ----------------------------------------------------------------------
     public static void setWorkers(int workers) {
         logger.info("Changing workers to " + workers);
-        threadpool.setCorePoolSize(workers);
-        threadpool.setMaximumPoolSize(workers);
+        // Since Java 9 core size may never exceed max size, so order matters.
+        if (workers > threadpool.getMaximumPoolSize()) {
+            threadpool.setMaximumPoolSize(workers);
+            threadpool.setCorePoolSize(workers);
+        } else {
+            threadpool.setCorePoolSize(workers);
+            threadpool.setMaximumPoolSize(workers);
+        }
     }
 
     public static int getWorkers() {

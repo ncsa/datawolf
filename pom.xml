@@ -9,6 +9,7 @@
 
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<maven.compiler.release>25</maven.compiler.release>
 		<hibernate.jpa.version>1.0.0.Final</hibernate.jpa.version>
 		<hibernate.version>4.3.5.Final</hibernate.version>
 		<hsql.version>2.7.3</hsql.version>
@@ -17,7 +18,12 @@
 		<apache.http.version>4.5.13</apache.http.version>
 		<slf4j.version>1.7.0</slf4j.version>
 		<junit.version>4.13.1</junit.version>
-		<guice.version>3.0</guice.version>
+		<guice.version>6.0.0</guice.version>
+		<guava.version>33.5.0-jre</guava.version>
+		<javassist.version>3.30.2-GA</javassist.version>
+		<jaxb.version>2.3.1</jaxb.version>
+		<jaxb.runtime.version>2.3.9</jaxb.runtime.version>
+		<activation.version>1.2.0</activation.version>
 		<jackson.version>2.0.5</jackson.version>
 		<resteasy.version>3.0.8.Final</resteasy.version>
 		<jetty.version>9.2.2.v20140723</jetty.version>
@@ -88,17 +94,20 @@
 	</distributionManagement>
 
   <build>
-    <plugins>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-compiler-plugin</artifactId>
-        <version>2.3.2</version>
-        <configuration>
-          <source>1.8</source>
-          <target>1.8</target>
-        </configuration>
-      </plugin>
-    </plugins>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-compiler-plugin</artifactId>
+          <version>3.13.0</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-war-plugin</artifactId>
+          <version>3.4.0</version>
+        </plugin>
+      </plugins>
+    </pluginManagement>
   </build>
 
 	<modules>
@@ -129,7 +138,40 @@
 	</modules>
 
 
+	<dependencyManagement>
+		<dependencies>
+			<!-- Guice 6 needs a modern Guava; older libraries (e.g. reflections) pull in ancient versions -->
+			<dependency>
+				<groupId>com.google.guava</groupId>
+				<artifactId>guava</artifactId>
+				<version>${guava.version}</version>
+			</dependency>
+			<!-- Hibernate 4.3 ships javassist 3.18, which cannot create proxies on Java 17+ -->
+			<dependency>
+				<groupId>org.javassist</groupId>
+				<artifactId>javassist</artifactId>
+				<version>${javassist.version}</version>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
+
 	<dependencies>
+		<!-- JAXB and JavaBeans Activation were removed from the JDK in Java 11 -->
+		<dependency>
+			<groupId>javax.xml.bind</groupId>
+			<artifactId>jaxb-api</artifactId>
+			<version>${jaxb.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.glassfish.jaxb</groupId>
+			<artifactId>jaxb-runtime</artifactId>
+			<version>${jaxb.runtime.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>com.sun.activation</groupId>
+			<artifactId>javax.activation</artifactId>
+			<version>${activation.version}</version>
+		</dependency>
 		<dependency>
 			<groupId>javax.inject</groupId>
 			<artifactId>javax.inject</artifactId>
@@ -138,7 +180,7 @@
     <dependency>
       <groupId>com.google.inject.extensions</groupId>
       <artifactId>guice-persist</artifactId>
-      <version>3.0</version>
+      <version>${guice.version}</version>
     </dependency>
 
 		<!-- SUPPORT FOR TESTS -->
@@ -176,7 +218,7 @@
 		<dependency>
 			<groupId>com.google.inject</groupId>
 			<artifactId>guice</artifactId>
-			<version>3.0</version>
+			<version>${guice.version}</version>
 			<scope>test</scope>
 		</dependency>
 	</dependencies>
