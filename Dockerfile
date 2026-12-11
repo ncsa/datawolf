@@ -1,4 +1,4 @@
-FROM maven:3-jdk-8 AS build
+FROM maven:3-eclipse-temurin-25 AS build
 
 RUN apt-get update && apt-get -y install net-tools
 
@@ -8,7 +8,7 @@ COPY . /src/
 
 RUN mvn clean package -Dmaven.test.skip=true
 
-FROM adoptopenjdk/openjdk8:alpine-jre
+FROM eclipse-temurin:25-jre-alpine
 
 ENV DATAWOLF_ADMINS=admin@example.com \
     DB_CLASS_NAME="org.postgresql.ds.PGSimpleDataSource" \

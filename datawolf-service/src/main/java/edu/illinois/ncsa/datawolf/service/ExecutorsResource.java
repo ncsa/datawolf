@@ -58,8 +58,8 @@ import javax.ws.rs.core.MediaType;
 
 import org.jboss.resteasy.plugins.providers.multipart.InputPart;
 import org.jboss.resteasy.plugins.providers.multipart.MultipartFormDataInput;
-import org.reflections.ReflectionUtils;
 import org.reflections.Reflections;
+import org.reflections.scanners.Scanners;
 import org.reflections.util.ConfigurationBuilder;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -199,10 +199,10 @@ public class ExecutorsResource {
             }
 
             URL[] urls = urlList.toArray(new URL[urlList.size()]);
-            cb.addUrls(urls);
+            URLClassLoader loader = new URLClassLoader(urls, Thread.currentThread().getContextClassLoader());
+            cb.addUrls(urls).addClassLoaders(loader).setScanners(Scanners.SubTypes);
             Reflections reflections = new Reflections(cb);
-            Set<String> classnames = reflections.getStore().getSubTypesOf(JavaTool.class.getName());
-            return ImmutableSet.copyOf(ReflectionUtils.<JavaTool> forNames(classnames, new URLClassLoader(urls, Thread.currentThread().getContextClassLoader())));
+            return ImmutableSet.copyOf(reflections.getSubTypesOf(JavaTool.class));
         } catch (Exception e) {
             log.error("Error reading jar files from zip.", e);
             try {
