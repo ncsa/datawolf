@@ -12,6 +12,14 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 ### Fixed
 - Increasing the number of local executor threads failing on Java 9+ [#10](https://github.com/ncsa/datawolf/issues/10)
 
+### Security
+- Upgraded Jackson 2.x to 2.23.0 (aligned through the jackson-bom, including transitive versions)
+- Upgraded PostgreSQL JDBC driver to 42.7.15 (CVE-2024-1597)
+- Pinned Bouncy Castle to 1.87 (CVE-2026-8763, CVE-2026-13506)
+- Replaced dom4j 1.6.1 with org.dom4j 2.1.4 under Hibernate (CVE-2020-10683)
+- Replaced log4j 1.2.17 with reload4j via slf4j-reload4j; slf4j upgraded to 1.7.36
+- Upgraded vendored underscore.js to 1.13.8 (CVE-2021-23358) and removed unused lodash and handlebars from datawolf-editor and datawolf-provenance
+
 ## [4.9.0] - 2025-12-12
 
 ### Changed
